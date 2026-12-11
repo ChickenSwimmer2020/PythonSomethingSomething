@@ -1,0 +1,8 @@
+# All the pygame stuff
+.venv
+src
+pyproject.toml
+uv.lock
+.python-version 
+#------------------
+

@@ -1,2 +1,3 @@
 # PythonSomethingSomething
-no clue what thisll be yet
+Hai from Rex :3
+(And ChickenSwimmer2020)
