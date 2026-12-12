@@ -4,4 +4,5 @@ pyproject.toml
 uv.lock
 .python-version 
 #------------------
-
+__pycache__/
+# get rid of these weird fucks.

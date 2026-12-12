@@ -1,4 +1,7 @@
 import pygame
+from backend.UI import UserInterface
+from backend.PState import PState
+from frontend.MainMenu import MainMenu
 
 
 def main() -> None:
@@ -6,33 +9,30 @@ def main() -> None:
     screen = pygame.display.set_mode((1280, 720))
     clock = pygame.time.Clock()
     running = True
-    dt = 0
+    delta = 0.0
 
-    player_pos = pygame.Vector2(screen.get_width() / 2, screen.get_height() / 2)
+    PState.switchState(MainMenu())
 
     while running:
-        # 1. Event handling (only check events inside this loop)
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
 
-        # 2. Movement & game logic (un-indented out of the event loop!)
-        keys = pygame.key.get_pressed()
-        if keys[pygame.K_w]:
-            player_pos.y -= 300 * dt
-        if keys[pygame.K_s]:
-            player_pos.y += 300 * dt
-        if keys[pygame.K_a]:
-            player_pos.x -= 300 * dt  # Fixed to .x
-        if keys[pygame.K_d]:
-            player_pos.x += 300 * dt  # Fixed to .x
+        PState._applyPending()
 
-        # 3. Rendering (also outside the event loop!)
-        screen.fill("purple")
-        pygame.draw.circle(screen, "red", player_pos, 40)
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                running = False
+            elif PState.current:
+                PState.current._handleEvent(event)
+
+        screen.fill("black")
+        if PState.current:
+            PState.current._tick(delta)
+            PState.current._render(screen)
+
         pygame.display.flip()
-
-        dt = clock.tick(60) / 1000
+        delta = clock.tick(60) / 1000
 
     pygame.quit()
 
